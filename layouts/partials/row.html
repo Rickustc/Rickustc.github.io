@@ -1,0 +1,10 @@
+{{ $m := index site.Data.notes (path.Base .RelPermalink) }}
+<a class="row" href="{{ .RelPermalink }}" data-index="{{ .Title }} {{ .Plain }}">
+<svg aria-hidden="true" class="icon {{ $m.icon }}" viewBox="0 0 48 48">
+{{ if eq $m.icon "bits" }}<path d="M7 11H41V37H7ZM7 23H41M16 11V23M25 11V23M33 11V23M13 30H16M22 30H25M31 30H34"/>
+{{ else if eq $m.icon "steps" }}<path d="M6 38H15V29H24V20H33V11H42"/><path stroke-dasharray="2 4" d="M6 37L41 6"/>
+{{ else }}<path d="M11 11H37V37H11ZM18 18H30V30H18ZM17 6V11M24 6V11M31 6V11M17 37V42M24 37V42M31 37V42M6 17H11M6 24H11M6 31H11M37 17H42M37 24H42M37 31H42"/>
+{{ end }}</svg>
+<div><div class="info">{{ $m.topic | default "随笔" }} <time>{{ .Date.Format "2006.01.02" }}</time></div>
+<h3>{{ $m.title | default .Title }}</h3><p>{{ $m.intro | default (.Plain | truncate 72) }}</p></div><span class="arrow">↗</span>
+</a>

@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ $m := index site.Data.notes (path.Base .RelPermalink) }}
+<article>
+<a href="/#notes">← 全部笔记</a>
+<h1>{{ $m.title | default .Title }}</h1>
+<div class="info">{{ $m.topic | default "随笔" }} <time>{{ .Date.Format "2006.01.02" }}</time></div>
+<div class="body">{{ .Content }}</div>
+<a href="/archives/">浏览文章归档 →</a>
+</article>
+{{ end }}

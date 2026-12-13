@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ if .IsHome }}
+<section class="hero">
+<div><small>RICK’S TECH NOTES</small>
+<h1>模型量化与推理<span>。</span></h1>
+<p>我是 Rick。这里记录我在模型压缩、数值精度和<br class="wide">硬件部署中遇到的问题与推导。</p></div>
+<canvas width="1080" height="560" aria-hidden="true"></canvas>
+</section>
+{{ end }}
+{{ $pages := .RegularPagesRecursive }}
+{{ if in (slice "archives" "search") .Section }}{{ $pages = where site.RegularPages "Section" "posts" }}{{ end }}
+{{ if .IsHome }}{{ $pages = where site.RegularPages "Section" "posts" }}{{ end }}
+<section id="notes">
+<div class="bar"><h2>{{ if .IsHome }}技术笔记{{ else }}{{ .Title }}{{ end }}</h2>
+<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="搜索文章" placeholder="搜索文章" type="search"><kbd>/</kbd></label></div>
+{{ range $pages }}{{ if not (and $.IsHome (eq .File.ContentBaseName "first_blog")) }}
+{{ partial "row.html" . }}
+{{ end }}{{ end }}
+<p hidden id="empty" role="status">没有找到相关文章，试试其他关键词。</p>
+</section>
+{{ end }}

@@ -1,0 +1,10 @@
+{{- $opts := dict "output" "mathml" "displayMode" (eq .Type "block") "throwOnError" true -}}
+{{- $tex := replace .Inner "\\tims " "\\times " -}}
+{{- with try (transform.ToMath $tex $opts) -}}
+  {{- with .Err -}}
+    {{ warnf "Equation in %s: %s" $.Page.Path . }}
+    <code>{{ $tex }}</code>
+  {{- else -}}
+    {{ .Value }}
+  {{- end -}}
+{{- end -}}

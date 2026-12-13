@@ -1,38 +1,14 @@
-baseURL: https://example.org/
-languageCode: en-us
-title: Science_tech
-theme: ["PaperMod"]
+baseURL: https://rickustc.github.io/
+languageCode: zh-CN
+title: Rick 的技术笔记
+hasCJKLanguage: true
 params:
-  disableSpecial1stPost: true           # post style
-
-  math:
-    enable: true                 # 打开数学渲染
-    mathjax: true                # 使用 MathJax 而非 KaTeX
-    mathjax_config: |            # 注意这里用 “|” 来写多行字符串
-      window.MathJax = {
-        tex: {
-          tags: 'ams',           # 自动对所有 equation 环境编号
-          packages: {'[+]': ['ams']}
-        }
-      };
-
-
-# 网站右上角的菜单列表
-menu:
-  main:
-    - identifier: archives # 需做额外配置，具体参考下文
-      name: 归档
-      url: /archives/
-      weight: 10
-    - identifier: categories
-      name: 分类
-      url: /categories/
-      weight: 20
-    - identifier: tags
-      name: 标签
-      url: /tags/
-      weight: 30
-    - identifier: search # 需做额外配置，具体参考下文
-      name: 搜索
-      url: /search/
-      weight: 40
+  description: Rick 的技术笔记，记录模型量化、浮点精度与硬件推理实验。
+markup:
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['$$', '$$']]
+          inline: [['$', '$']]
