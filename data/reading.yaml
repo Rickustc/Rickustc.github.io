@@ -1,0 +1,35 @@
+- title: QUASAR
+  topic: 模型压缩
+  date: "2026.08"
+  id: "2608.13966"
+  question: QAT 的损失降不下去时，如何用损失信息指导权重重建？
+- title: When and What to Prune?
+  topic: 计算机视觉
+  date: "2026.10"
+  id: "2610.05273"
+  question: 视觉语言动作模型在不同阶段需要保留哪些视觉 token？
+- title: DeepSeek-V3
+  topic: 大模型
+  date: "2024.12"
+  id: "2412.19437"
+  question: FP8 训练中，哪些计算仍然需要保留较高精度？
+- title: AWQ
+  topic: 模型压缩
+  date: "2023.06"
+  id: "2306.00978"
+  question: 为什么观察激活分布，可以帮助选择需要重点保护的权重通道？
+- title: SparseGPT
+  topic: 模型压缩
+  date: "2023.01"
+  id: "2301.00774"
+  question: 剪掉部分权重后，如何调整剩余权重来补偿层输出误差？
+- title: BEVFormer
+  topic: 计算机视觉
+  date: "2022.03"
+  id: "2203.17270"
+  question: 鸟瞰图上的一个查询，如何从多路相机画面和历史帧中提取信息？
+- title: MAE
+  topic: 计算机视觉
+  date: "2021.11"
+  id: "2111.06377"
+  question: 遮住大部分图像后，编码器只处理可见图块，为什么仍能学到有效特征？

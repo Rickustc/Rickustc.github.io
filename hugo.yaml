@@ -1,9 +1,9 @@
 baseURL: https://rickustc.github.io/
 languageCode: zh-CN
-title: Rick 的技术笔记
+title: Rick 的技术主页
 hasCJKLanguage: true
 params:
-  description: Rick 的技术笔记，记录模型量化、浮点精度与硬件推理实验。
+  description: Rick 的技术主页，记录 NPU 模型部署、模型压缩、大模型低精度计算与计算机视觉论文阅读。
 markup:
   goldmark:
     extensions:

@@ -1,0 +1,11 @@
+<section id="work">
+<h2>工作方向</h2>
+<div class="tracks">
+{{ range (where site.RegularPages "Section" "work").ByWeight }}
+<a class="track" href="{{ .RelPermalink }}">
+<div class="stripe"><span>0{{ .Weight }} / {{ .Params.label }}</span><span>↗</span></div>
+<h3>{{ .Title }}</h3><p>{{ .Params.summary }}</p>
+<div class="tools">{{ .Params.tools }}</div>
+</a>
+{{ end }}
+</div></section>
