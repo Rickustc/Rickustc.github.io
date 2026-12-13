@@ -8,7 +8,7 @@ h1,h2,h3,p{margin:0}
 a{color:inherit;text-decoration:none}
 button,input{background:none;color:inherit;cursor:pointer;border:0;font:inherit;padding:0}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-header,nav,footer,.bar,.tracks,.filters,.info,label,.row{display:flex;align-items:center}
+header,nav,footer,.bar,.tracks,.info,label,.row{display:flex;align-items:center}
 header,.bar,.row{justify-content:space-between}
 header{height:86px;border-bottom:1.5px solid}
 .brand{font-size:26px;font-weight:800;letter-spacing:-1.3px}
@@ -17,22 +17,16 @@ nav,footer{gap:26px;font-size:14px}
 main{min-height:70vh}
 section{scroll-margin:20px;margin-top:64px}
 #work{margin:54px 0 62px}
-#work h1,.info,footer,.bar a,.paper span,article>a,label,#empty{color:var(--muted);font-size:14px;font-weight:400}
+#work h1,.info,footer,.bar a,article>a,label,#empty{color:var(--muted);font-size:14px;font-weight:400}
 .tracks{margin-top:12px;gap:clamp(12px,2vw,28px)}
 .track{font-size:clamp(20px,3.1vw,32px);font-weight:700;letter-spacing:-.04em}
 .track+.track:before{content:"/";color:#999;font-weight:300;margin-right:clamp(12px,2vw,28px)}
-.track:hover,.filters button:hover,nav a:hover,footer a:hover,.bar a:hover,.paper:hover h3,.row:hover h3,article a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a:hover,footer a:hover,.bar a:hover,.row:hover h3,article a:hover{text-decoration:underline;text-underline-offset:5px}
 h2{font-size:22px;letter-spacing:-.04em}
 .bar{padding-bottom:13px;border-bottom:1.5px solid}
-.filters{gap:24px;border-bottom:1px solid var(--rule)}
-.filters button{font-size:14px;padding:12px 0;color:var(--muted);border-bottom:2px solid transparent}
-.filters button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
-.paper,.row{padding:21px 0;border-bottom:1px solid var(--rule);gap:24px}
-.paper{display:grid;grid-template-columns:100px 1fr auto;align-items:center}
-.paper .info{display:grid;gap:2px}
+.row{padding:21px 0;border-bottom:1px solid var(--rule);gap:24px}
 time,kbd{font:13px ui-monospace,Consolas,monospace}
 h3{font-size:19px;line-height:1.5;letter-spacing:-.02em}
-.paper p,.row p{color:var(--muted);font-size:15px;margin-top:4px}
 .row .info{gap:16px;margin-bottom:5px}
 .arrow{font-size:20px}
 label{gap:9px;width:180px}
@@ -61,14 +55,11 @@ article .info{gap:18px}
 header{height:68px}.brand{font-size:22px}nav{gap:16px}
 #work{margin:36px 0 42px}.tracks{display:grid;gap:6px;margin-top:10px}
 .track{display:flex;justify-content:space-between;align-items:center;font-size:24px}
-.track+.track:before{content:none}.track:after{content:"↗";color:var(--muted);font-size:17px;font-weight:400}
+.track+.track:before{content:none}
 section{margin-top:42px}h2{font-size:20px}.bar{padding-bottom:10px}
-.filters{justify-content:space-between;gap:4px}.filters button{font-size:13px}
-.paper{grid-template-columns:1fr auto;gap:6px;padding:18px 0}
-.paper .info{display:flex;gap:12px}.paper>div:nth-child(2){grid-column:1/-1;grid-row:2}
-.paper span{grid-column:2;grid-row:1}
-.info,.paper span,.bar a,footer,time{font-size:12px}
-.paper p,.row p{font-size:14px}h3{font-size:18px}
+.info,.bar a,footer,time{font-size:12px}
 footer{gap:14px}label{width:128px}input{font-size:16px}kbd,.arrow{display:none}.body{font-size:16px}
 }
 @media(max-width:365px){nav{gap:11px}footer{gap:9px}.track{font-size:21px}}
+
+.row>div{min-width:0;overflow-wrap:anywhere}

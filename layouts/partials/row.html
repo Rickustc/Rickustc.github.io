@@ -1,6 +1,4 @@
-{{ $m := index site.Data.notes (path.Base .RelPermalink) }}
-<a class="row" href="{{ .RelPermalink }}" data-index="{{ .Title }} {{ .Plain }}">
-
-<div><div class="info">{{ $m.topic | default "随笔" }} <time>{{ .Date.Format "2006.01.02" }}</time></div>
-<h3>{{ $m.title | default .Title }}</h3><p>{{ $m.intro | default (.Plain | truncate 72) }}</p></div><span class="arrow">↗</span>
+<a class="row" href="{{ .RelPermalink }}" data-index="{{ .Plain }}">
+<div><time class="info">{{ .Date.Format "2006.01.02" }}</time>
+<h3>{{ .Title }}</h3></div><span class="arrow">↗</span>
 </a>

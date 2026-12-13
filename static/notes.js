@@ -27,18 +27,3 @@ if(field){
     }
   })
 }
-
-const filters = document.querySelector('.filters')
-if (filters) {
-  const buttons = filters.querySelectorAll('button')
-  const papers = document.querySelectorAll('.paper')
-  filters.hidden = false
-  for (const button of buttons) {
-    button.onclick = () => {
-      for (const item of buttons) item.setAttribute('aria-pressed', item === button)
-      for (const paper of papers) {
-        paper.hidden = button !== buttons[0] && paper.dataset.topic !== button.textContent
-      }
-    }
-  }
-}
