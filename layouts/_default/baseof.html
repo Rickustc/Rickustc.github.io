@@ -7,16 +7,16 @@
 <title>{{ if not .IsHome }}{{ $meta.title | default .Title }} · {{ end }}{{ site.Title }}</title>
 <meta name="description" content="{{ $meta.intro | default site.Params.description }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="stylesheet" href="/notes.css">
+<link rel="stylesheet" href="/notes.css?v=2">
 <link rel="icon" href="/mark.svg">
 <link rel="alternate" type="application/rss+xml" href="/index.xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script>
-<script defer src="/notes.js"></script>
+<script defer src="/notes.js?v=2"></script>
 </head>
 <body>
-<header><a class="brand" href="/"><img src="/mark.svg" width="34" height="34" alt="">Rickustc</a>
-<nav><a href="/#work">工作</a><a href="/#reading">论文</a><a href="/#notes">笔记</a><a href="/archives/">归档</a>
+<header><a class="brand" href="/">Rickustc</a>
+<nav><a href="/#reading">论文</a><a href="/#notes">笔记</a><a href="/archives/">归档</a>
 <button id="theme" aria-label="切换明暗模式"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></nav></header>
 <main>{{ block "main" . }}{{ end }}</main>
-<footer><span>© {{ now.Year }} Rickustc</span><a href="/index.xml">RSS ↗</a><a href="#">回到顶部 ↑</a></footer>
+<footer><span>© {{ now.Year }} Rickustc</span><a href="https://github.com/Rickustc">GitHub ↗</a><a href="/index.xml">RSS ↗</a><a href="#">回到顶部 ↑</a></footer>
 </body></html>

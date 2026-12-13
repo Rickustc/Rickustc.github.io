@@ -1,16 +1,6 @@
 {{ define "main" }}
-{{ if eq .Section "work" }}{{ partial "work.html" . }}{{ else if .IsHome }}
-<section class="hero">
-<div><small>ALGORITHM ENGINEER</small>
-<h1>你好，我是 Rick<span>。</span></h1>
-<p>我是一名算法工程师，从图像超分辨率做起，现在主要做模型压缩和 NPU 部署，也研究大模型的低精度计算。</p>
-<p>平时喜欢读模型压缩和计算机视觉论文，尤其关心论文里的方法放到真实硬件上，能保住多少精度、节省多少计算。</p>
-<a class="profile" href="https://github.com/Rickustc">GitHub ↗</a><a class="profile" href="/#reading">我的论文书单 ↓</a></div>
-<canvas width="1080" height="560" aria-hidden="true"></canvas>
-</section>
-{{ partial "work.html" . }}
-{{ partial "reading.html" . }}
-{{ end }}
+{{ if or .IsHome (eq .Section "work") }}{{ partial "work.html" . }}{{ end }}
+{{ if .IsHome }}{{ partial "reading.html" . }}{{ end }}
 {{ if ne .Section "work" }}
 {{ $pages := .RegularPagesRecursive }}
 {{ if in (slice "archives" "search") .Section }}{{ $pages = where site.RegularPages "Section" "posts" }}{{ end }}

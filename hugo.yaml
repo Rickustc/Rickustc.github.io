@@ -3,7 +3,7 @@ languageCode: zh-CN
 title: Rick 的技术主页
 hasCJKLanguage: true
 params:
-  description: Rick 的技术主页，记录 NPU 模型部署、模型压缩、大模型低精度计算与计算机视觉论文阅读。
+  description: NPU 模型部署、模型压缩、大模型低精度计算。
 markup:
   goldmark:
     extensions:
