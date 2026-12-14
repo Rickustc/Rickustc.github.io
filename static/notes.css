@@ -44,8 +44,49 @@ article .info{gap:18px}
 .body :is(h1,h2,h3){font-size:23px;margin:1.5em 0 .5em}
 .body a{text-decoration:underline}
 .body img{display:block;max-width:100%;margin:auto}
-.body blockquote,pre{margin:1em 0;padding:12px 18px;border-left:2px solid;background:var(--fill)}
-.body pre{font-size:14px;line-height:1.65;overflow:auto;filter:grayscale(1)}
+.body blockquote{margin:1em 0;padding:12px 18px;border-left:2px solid;background:var(--fill)}
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+.body :is(pre,code,kbd,samp){
+  font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:14px;
+  font-variant-ligatures:none;
+  letter-spacing:normal;
+}
+.body :not(pre)>code{
+  background:var(--fill);
+  border-radius:4px;
+  padding:.12em .27em;
+  overflow-wrap:anywhere;
+}
+.body .highlight{min-width:0;max-width:100%;margin:1.25em 0}
+.body pre{
+  box-sizing:border-box;
+  max-width:100%;
+  margin:1em 0;
+  padding:14px 16px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--fill);
+  color:var(--ink);
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  white-space:pre;
+  overflow-wrap:normal;
+  word-break:normal;
+  tab-size:4;
+  line-height:1.65;
+}
+.body pre code{display:block;width:max-content;min-width:100%}
+.body pre :is(code,span){font:inherit;white-space:inherit}
+.body .chroma :is(.c,.c1,.cm,.cs,.ch){color:var(--muted)}
+.body .chroma :is(.k,.kn,.kd,.kc,.kr){font-weight:600}
+@media(max-width:700px){
+  .body pre{padding:12px}
+  .body .highlight{margin-inline:-3vw;max-width:none}
+}
 .body table{display:block;overflow:auto;border-collapse:collapse;font-size:15px}
 .body :is(th,td){border:1px solid var(--rule);padding:9px 14px;min-width:110px;text-align:left}
 .body th{background:var(--fill)}
