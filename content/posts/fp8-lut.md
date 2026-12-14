@@ -67,35 +67,102 @@ $$
 
 用原权重计算，结果是 5。可以把误差逐项算出来。第三个权重只差了 −0.1，乘上输入 3 后，对输出的影响是 −0.3。第四个权重被量化成 0，对输出的影响则是 −0.4。
 
-下面的代码用 NumPy 和 ml_dtypes 保存真正的 E4M3 表项。为了看清查表本身的误差，距离计算、乘法和累加都用 FP32。
+## 用 PyTorch 复现
+
+之前做稀疏注意力实验时，`compare.py` 里处理 3 bit 查表的核心是这几行。先用前面给定的 scale 和码本，逐步看一下每个张量的值。
 
 ```python
-import numpy as np
-from ml_dtypes import float8_e4m3fn
+import torch
+import torch.nn.functional as F
 
-C = np.array([-2, -1, -0.5, 0, 0.5, 1, 1.5, 2],
-             dtype=float8_e4m3fn)
-s = np.float32(2)
-w = np.array([-1.9, 0.9, 3.1, 0.1], dtype=np.float32)
-x = np.array([2, -1, 3, 4], dtype=np.float32)
+w = torch.tensor([-1.9, 0.9, 3.1, 0.1])
+x = torch.tensor([2., -1., 3., 4.])
+blocks = w.reshape(1, 4)
+scale = torch.tensor([[2.]])
+lut = torch.tensor([-2., -1., -0.5, 0., 0.5, 1., 1.5, 2.])
+lut = lut.to(torch.float8_e4m3fn).float()
 
-# 编码：每行比较一个权重和 8 个候选值
-dist = np.abs(w[:, None] / s - C.astype(np.float32))
-ids = dist.argmin(axis=1)
-packed = sum(int(j) << (3 * i) for i, j in enumerate(ids))
+midpoints = (lut[:-1] + lut[1:]) * 0.5
+ids = torch.bucketize(blocks / scale, midpoints)
+decoded = lut[ids] * scale
 
-# 解码：取出一个索引，查表，直接参与累加
-y = np.float32(0)
-for i, a in enumerate(x):
-    j = (packed >> (3 * i)) & 0b111
-    y += a * (s * np.float32(C[j]))
-
-print(ids.tolist())         # [1, 4, 6, 3]
-print(format(packed, "012b"))  # 011110100001
-print(round(float(x @ w), 4), float(y))  # 5.0 4.0
+print(ids.tolist())       # [[1, 4, 6, 3]]
+print(lut[ids].tolist())  # [[-1.0, 0.5, 1.5, 0.0]]
+print(decoded.tolist())   # [[-2.0, 1.0, 3.0, 0.0]]
+print(x @ w, F.linear(x, decoded))  # 约 5 和 4
 ```
 
-这里用一个 Python 整数演示位序，实际只用到了低 12 位。代码没有模拟硬件的寄存器布局、打包对齐或累加舍入。
+为什么用 `torch.bucketize`？把 8 个有序表项两两取相邻中点，就得到 7 条分界线。
+
+```text
+[-1.5, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75]
+```
+
+仍然看第三个权重。3.1 除以 2 得到 1.55，落在 1.25 和 1.75 之间。它左边有 6 条分界线，所以索引是 6。真正查表发生在 `lut[ids]` 这一步。码本先转到 E4M3 再转回 FP32，保留了 E4M3 的舍入结果，也方便在 CPU 上做索引和乘法。
+
+`ids` 默认是 INT64 张量。想验证前面的 3 bit 位序，可以继续执行下面这几行。
+
+```python
+shifts = 3 * torch.arange(4)
+packed = (ids[0] << shifts).sum()
+unpacked = (packed >> shifts) & 0b111
+print(f"{packed.item():012b}")  # 011110100001
+assert torch.equal(unpacked, ids[0])
+```
+
+这里用一个 INT64 标量的低 12 位演示打包。不能用这个标量实际占用的字节数估算压缩率。
+
+## 换成之前的分组查表代码
+
+下面保留了原实验中的分组、scale 计算和 `fake_quant` 函数。接着运行上面的代码即可。只看查表路径时，关注 `kind == "lut3"` 这个分支。
+
+```python
+GROUP = 64
+E4 = torch.float8_e4m3fn
+
+
+def groups(x):
+    x = x.float()
+    padded = F.pad(x, (0, (-x.shape[-1]) % GROUP))
+    return padded.reshape(*x.shape[:-1], -1, GROUP)
+
+
+def block_scale(blocks, maximum):
+    peak = blocks.abs().amax(-1, keepdim=True)
+    peak = torch.where(peak == 0, maximum, peak)
+    return torch.exp2(torch.ceil(torch.log2(peak / maximum)))
+
+
+def fake_quant(x, kind, lut=None):
+    blocks = groups(x)
+    if kind == "int8":
+        scale = blocks.abs().amax(-1, keepdim=True) / 127
+        scale = torch.where(scale == 0, 1., scale)
+        decoded = (blocks / scale).round().clamp(-127, 127) * scale
+    elif kind == "e4m3":
+        scale = block_scale(blocks, 448.)
+        decoded = (blocks / scale).clamp(-448, 448).to(E4).float() * scale
+    elif kind == "lut3":
+        scale = block_scale(blocks, 1.)
+        midpoints = (lut[:-1] + lut[1:]) * 0.5
+        ids = torch.bucketize(blocks / scale, midpoints)
+        decoded = lut[ids] * scale
+    else:
+        raise ValueError(kind)
+    return decoded.flatten(-2)[..., :x.size(-1)].contiguous()
+
+
+# 与前面的四元素算例对齐
+w_hat = fake_quant(w, "lut3", lut / 2)
+print(w_hat)  # tensor([-2., 1., 3., 0.])
+torch.testing.assert_close(w_hat, decoded[0])
+```
+
+这里为什么传 `lut / 2`？原实验按最后一维每 64 个元素分组，不足 64 个就补零。这个例子的最大绝对值是 3.1，`block_scale(blocks, 1.)` 把它向上取到 2 的整数次幂，得到 4。前面手算用的 scale 是 2，所以要把码本同时缩小一半，才能保持候选权重不变。
+
+例如索引 6 原来对应 $1.5\times 2=3$，现在对应 $0.75\times 4=3$。这一步只用来对齐两个例子。原实验用独立的 KV 样本拟合码本，推理时直接传入拟合好的表。
+
+这段代码模拟的是量化误差。它会生成完整的 `decoded` 张量，无法测出硬件融合查表的带宽收益。下面单独计算 vLLM 权重格式的存储开销。
 
 ## 表本身也占空间
 
@@ -120,7 +187,7 @@ print(round(float(x @ w), 4), float(y))  # 5.0 4.0
 
 如果先用一个独立算子把全部索引展开成 FP8，写回显存，再启动矩阵乘法去读，前面这块数据就要额外写入和读出各 512 字节。如果原来的压缩数据也保留，两份数据还会同时占用显存。
 
-如果在矩阵乘法消费权重时才解码，当前用到的表项参与计算后就可以复用临时空间。上面代码里的循环演示的就是这种消费顺序。实际硬件可以并行处理一块数据，无须逐个执行 Python 循环。
+如果在矩阵乘法消费权重时才解码，当前用到的表项参与计算后就可以复用临时空间。这与上面 PyTorch 先生成完整的 `decoded` 再调用 `F.linear` 的执行方式不同。
 
 所以看一个查表算子时，除了看压缩文件有多大，还要看矩阵乘法前有没有一次完整的解压写回。前者决定权重能少存多少，后者直接影响推理时要搬运多少数据。至于能快多少，还得在相同矩阵形状和批大小下实测。
 
