@@ -13,9 +13,9 @@
 <script defer src="/notes.js?v=3"></script>
 </head>
 <body>
-<header><a class="brand" href="/">Rickustc</a>
+<header><a class="brand" href="/">{{ site.Title }}</a>
 <nav><a href="/#notes">笔记</a><a href="/archives/">归档</a>
 <button id="theme" aria-label="切换明暗模式"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button></nav></header>
 <main>{{ block "main" . }}{{ end }}</main>
-<footer><span>© {{ now.Year }} Rickustc</span><a href="https://github.com/Rickustc">GitHub ↗</a><a href="/index.xml">RSS ↗</a><a href="#">回到顶部 ↑</a></footer>
+<footer><span>© {{ now.Year }} {{ site.Title }}</span><a href="https://github.com/Rickustc">GitHub ↗</a><a href="/index.xml">RSS ↗</a><a href="#">回到顶部 ↑</a></footer>
 </body></html>

@@ -1,6 +1,6 @@
 baseURL: https://rickustc.github.io/
 languageCode: zh-CN
-title: Rick 的技术主页
+title: science_tech
 hasCJKLanguage: true
 params:
   description: NPU 模型部署、模型压缩、大模型低精度计算。
