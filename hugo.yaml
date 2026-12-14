@@ -3,7 +3,7 @@ languageCode: zh-CN
 title: science_tech
 hasCJKLanguage: true
 params:
-  description: NPU 模型部署、模型压缩、大模型低精度计算。
+  description: NPU 模型部署、模型压缩、大模型低精度计算、模型训推。
 markup:
   goldmark:
     extensions:
