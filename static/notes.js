@@ -27,3 +27,39 @@ if(field){
     }
   })
 }
+
+for (const code of document.querySelectorAll('.body .highlight pre > code')) {
+  const pre = code.parentElement
+  const bar = document.createElement('div')
+  bar.className = 'editor-bar'
+  const name = document.createElement('strong')
+  const lang = code.dataset.lang || 'code'
+  name.textContent = lang.charAt(0).toUpperCase() + lang.slice(1)
+  const wrap = document.createElement('button')
+  wrap.type = 'button'
+  wrap.textContent = '自动换行'
+  wrap.setAttribute('aria-pressed', 'false')
+  wrap.onclick = () => {
+    wrap.setAttribute('aria-pressed', String(pre.classList.toggle('wrap')))
+    pre.scrollLeft = 0
+  }
+  const copy = document.createElement('button')
+  copy.type = 'button'
+  copy.textContent = '复制'
+  copy.setAttribute('aria-live', 'polite')
+  let timer
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      copy.textContent = '已复制'
+    } catch {
+      const selection = window.getSelection()
+      selection.selectAllChildren(code)
+      copy.textContent = '请手动复制'
+    }
+    clearTimeout(timer)
+    timer = setTimeout(() => { copy.textContent = '复制' }, 2200)
+  }
+  bar.append(name, wrap, copy)
+  pre.before(bar)
+}

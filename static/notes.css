@@ -49,11 +49,22 @@ html{
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
 }
-.body :is(pre,code,kbd,samp){
-  font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
-  font-size:14px;
+/* Noto Sans Mono CJK SC, subset. License in /fonts/OFL.txt */
+@font-face{
+  font-family:CodeSC;
+  src:url('/fonts/code-sc.woff2') format('woff2');
+  font-weight:400;
+  font-display:swap;
+}
+.body{--mono:CodeSC,ui-monospace,Menlo,Consolas,monospace}
+.body :is(pre,code,kbd,samp),.body pre span{
+  font:normal 400 15px/24px var(--mono);
+  font-synthesis:none;
   font-variant-ligatures:none;
-  letter-spacing:normal;
+  letter-spacing:0;
+  word-spacing:0;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
 }
 .body :not(pre)>code{
   background:var(--fill);
@@ -61,31 +72,67 @@ html{
   padding:.12em .27em;
   overflow-wrap:anywhere;
 }
-.body .highlight{min-width:0;max-width:100%;margin:1.25em 0}
+.body .highlight{
+  margin:1.4em 0;
+  background:#1e1e1e;
+  color:#d4d4d4;
+  border:1px solid #373737;
+  border-radius:9px;
+  overflow:hidden;
+}
+.editor-bar{
+  display:flex;
+  align-items:center;
+  background:#282828;
+  border-bottom:1px solid #383838;
+  font:13px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  color:#eee;
+  padding:0 6px 0 14px;
+}
+.editor-bar strong{margin-right:auto;font:inherit}
+.editor-bar button{padding:0 10px;min-height:42px;color:#ccc}
+.editor-bar button:hover,.editor-bar button[aria-pressed=true]{background:#3b3b3b;color:#fff}
+.editor-bar button:focus-visible{outline:2px solid #75beff;outline-offset:-3px}
 .body pre{
-  box-sizing:border-box;
-  max-width:100%;
   margin:1em 0;
-  padding:14px 16px;
-  border:1px solid var(--rule);
-  border-radius:8px;
-  background:var(--fill);
-  color:var(--ink);
+  padding:14px;
+  color:#d4d4d4;
+  background:#1e1e1e;
   overflow-x:auto;
   overscroll-behavior-x:contain;
   white-space:pre;
   overflow-wrap:normal;
   word-break:normal;
   tab-size:4;
-  line-height:1.65;
+  counter-reset:ln;
 }
-.body pre code{display:block;width:max-content;min-width:100%}
-.body pre :is(code,span){font:inherit;white-space:inherit}
-.body .chroma :is(.c,.c1,.cm,.cs,.ch){color:var(--muted)}
-.body .chroma :is(.k,.kn,.kd,.kc,.kr){font-weight:600}
+.body .highlight pre{margin:0;padding:14px 0}
+.body pre code{display:block;min-width:100%;width:max-content}
+.body pre .line{display:block;position:relative;counter-increment:ln;min-height:24px;padding:0 16px 0 50px}
+.body pre .line::before{
+  content:counter(ln);
+  position:absolute;
+  left:0;
+  width:35px;
+  text-align:right;
+  color:#979797;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.body pre.wrap code{width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.body pre ::selection{background:#264f78;color:white}
+.body .chroma :is(.n,.na,.nv,.bp){color:#9cdcfe}
+.body .chroma :is(.k,.kn,.ow){color:#c586c0}
+.body .chroma :is(.kd,.kc,.kt,.nb,.nd){color:#569cd6}
+.body .chroma :is(.mi,.mf,.mh,.mb,.mo,.m,.il){color:#b5cea8}
+.body .chroma :is(.s,.s1,.s2,.sa,.se,.si,.sb,.sd){color:#ce9178}
+.body .chroma :is(.c,.c1,.cm,.cs,.ch){color:#83b671}
+.body .chroma :is(.nf,.fm){color:#dcdcaa}
+.body .chroma :is(.nc,.nn){color:#4ec9b0}
 @media(max-width:700px){
-  .body pre{padding:12px}
-  .body .highlight{margin-inline:-3vw;max-width:none}
+  .body .highlight{margin-inline:-4vw}
+  .body pre .line{padding:0 10px 0 37px}
+  .body pre .line::before{width:26px}
 }
 .body table{display:block;overflow:auto;border-collapse:collapse;font-size:15px}
 .body :is(th,td){border:1px solid var(--rule);padding:9px 14px;min-width:110px;text-align:left}
